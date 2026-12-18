@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryAuthority } from './RegulatoryAuthority.js';
-import type { FilingEngagement } from './FilingEngagement.js';
+import type { Iso3166BlrConceptNode } from './Iso3166BlrConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EprocurementPlatform {
+export namespace Iso3166BlrCrosswalkEdge {
   export type PropertyKeys =
-    | 'acceptsForeignBidders'
-    | 'apiEndpoint'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'designationDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operatorEntityRu'
-    | 'platformNameRu'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly overseeingAuthority: $SingleLinkAccessor<RegulatoryAuthority>;
-    readonly receivingPlatform: $SingleLinkAccessor<FilingEngagement>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166BlrConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcceptsForeignBidders'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly acceptsForeignBidders: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApiEndpoint'
+     *   display name: 'ConceptNodeId'
      */
-    readonly apiEndpoint: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,21 +58,15 @@ export namespace EprocurementPlatform {
     /**
      *   property status: active
      *
-     *   display name: 'DesignationDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly designationDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,15 +82,33 @@ export namespace EprocurementPlatform {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorEntityRu'
+     *   display name: 'MappingRelation'
      */
-    readonly operatorEntityRu: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlatformNameRu'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly platformNameRu: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace EprocurementPlatform {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EprocurementPlatform, EprocurementPlatform.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BlrCrosswalkEdge, Iso3166BlrCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EprocurementPlatform.Props = keyof EprocurementPlatform.Props,
-  > = $Osdk.Instance<EprocurementPlatform, OPTIONS, K>;
+    K extends keyof Iso3166BlrCrosswalkEdge.Props = keyof Iso3166BlrCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166BlrCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EprocurementPlatform.Props = keyof EprocurementPlatform.Props,
+    K extends keyof Iso3166BlrCrosswalkEdge.Props = keyof Iso3166BlrCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EprocurementPlatform extends $ObjectTypeDefinition {
+export interface Iso3166BlrCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EprocurementPlatform';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166BlrCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EprocurementPlatform.ObjectSet;
-    props: EprocurementPlatform.Props;
-    linksType: EprocurementPlatform.Links;
-    strictProps: EprocurementPlatform.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EprocurementPlatform';
-    description: 'A separately-authorized electronic procurement platform operator designated by the Council of Ministers under Law № 419-З Art. 9.';
-    displayName: 'E-Procurement Platform';
+    objectSet: Iso3166BlrCrosswalkEdge.ObjectSet;
+    props: Iso3166BlrCrosswalkEdge.Props;
+    linksType: Iso3166BlrCrosswalkEdge.Links;
+    strictProps: Iso3166BlrCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166BlrCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-BLR concepts to external registries.';
+    displayName: 'ISO3166-BLR Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface EprocurementPlatform extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      overseeingAuthority: $ObjectMetadata.Link<RegulatoryAuthority, false>;
-      receivingPlatform: $ObjectMetadata.Link<FilingEngagement, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166BlrConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AcceptsForeignBidders'
+       *   display name: 'CanonicalTargetId'
        */
-      acceptsForeignBidders: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApiEndpoint'
+       *   display name: 'ConceptNodeId'
        */
-      apiEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,21 +193,15 @@ export interface EprocurementPlatform extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DesignationDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      designationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +217,33 @@ export interface EprocurementPlatform extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorEntityRu'
+       *   display name: 'MappingRelation'
        */
-      operatorEntityRu: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlatformNameRu'
+       *   display name: 'OntologyVerificationState'
        */
-      platformNameRu: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface EprocurementPlatform extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EprocurementPlatform';
+    rid: 'ri.Iso3166BlrCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EprocurementPlatform = {
+export const Iso3166BlrCrosswalkEdge = {
   type: 'object',
-  apiName: 'EprocurementPlatform',
+  apiName: 'Iso3166BlrCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EprocurementPlatform',
+    rid: 'ri.Iso3166BlrCrosswalkEdge',
   },
-} satisfies EprocurementPlatform & { internalDoNotUseMetadata: { rid: string } } as EprocurementPlatform;
+} satisfies Iso3166BlrCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166BlrCrosswalkEdge;
